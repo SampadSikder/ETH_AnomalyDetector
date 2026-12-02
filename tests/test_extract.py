@@ -3,8 +3,8 @@ from __future__ import annotations
 
 from conftest import H
 
-from txbench import extract as X
-from txbench.features import VIEW_FULL_CALLS, VIEW_TX_RECEIPT, build_sparse_view
+from extended_bench import extract as X
+from extended_bench.features import VIEW_FULL_CALLS, VIEW_TX_RECEIPT, build_sparse_view
 
 
 def test_empty_calldata_is_empty_input_not_missing(tx_of):

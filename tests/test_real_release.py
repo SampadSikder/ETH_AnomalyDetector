@@ -25,8 +25,8 @@ pytestmark = pytest.mark.skipif(
 @pytest.fixture(scope="module")
 def real():
     import pandas as pd
-    from txbench.release import load_release
-    from txbench.upstream_status import load_trace_status
+    from extended_bench.release import load_release
+    from extended_bench.upstream_status import load_trace_status
     release = load_release(RELEASE, verify_checksums=False)
     return {"release": release, "manifest": pd.read_parquet(MANIFEST),
             "traces_dir": release.path("traces_dir"),
@@ -49,8 +49,8 @@ def test_selectors_and_topics_reconcile_against_the_raw_bytes(real):
     The extracted tokens are compared with the raw calldata and raw log topics
     read straight out of the release's trace file, byte by byte.
     """
-    from txbench.assemble import normalized_for
-    from txbench.extract import full_calls_receipt_tokens, receipt_topics, top_level_selector
+    from extended_bench.assemble import normalized_for
+    from extended_bench.extract import full_calls_receipt_tokens, receipt_topics, top_level_selector
 
     # A transaction with a call tree and several logs.
     candidates = [row.tx_hash for row in real["manifest"].itertuples(index=False)]
@@ -119,9 +119,9 @@ def test_selectors_and_topics_reconcile_against_the_raw_bytes(real):
 def test_an_incomplete_record_blocks_only_its_adapter_and_keeps_base_data(real):
     """A transaction whose flow graph cannot be completed still yields features."""
     import pandas as pd
-    from txbench.adapters import audit
-    from txbench.assemble import normalized_for
-    from txbench.extract import tx_receipt_tokens
+    from extended_bench.adapters import audit
+    from extended_bench.assemble import normalized_for
+    from extended_bench.extract import tx_receipt_tokens
 
     table = REPO / "data" / "adapters" / "cohort" / "compatibility_table.parquet"
     if not table.is_file():
@@ -176,7 +176,7 @@ def test_every_real_transaction_has_a_complete_call_tree_per_the_release(real):
 
 def test_no_real_transaction_supplies_call_nesting(real):
     """The binding gap, asserted on real data: frames carry no parent pointers."""
-    from txbench.assemble import normalized_for
+    from extended_bench.assemble import normalized_for
     sample = list(real["manifest"]["tx_hash"])[:40]
     for tx_hash in sample:
         tx = normalized_for(f"1:{tx_hash}", 1, tx_hash, traces_dir=real["traces_dir"],

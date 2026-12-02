@@ -10,12 +10,12 @@ from __future__ import annotations
 
 import pytest
 
-from txbench.calltree import (ISSUE_DUPLICATE_PATH, ISSUE_MISSING_CHILD, ISSUE_MISSING_PARENT,
-                              ISSUE_NO_ROOT, TRACE_SOURCE_DEFAULT, CallTreeError, TraceRow,
-                              apply_nesting, cross_check_root, parent_path, parse_trace_path,
-                              reconstruct)
-from txbench.flows import build_flow_graph
-from txbench.trace_model import RECEIPT_OK, NormalizedTx
+from extended_bench.calltree import (ISSUE_DUPLICATE_PATH, ISSUE_MISSING_CHILD,
+                                     ISSUE_MISSING_PARENT, ISSUE_NO_ROOT, TRACE_SOURCE_DEFAULT,
+                                     CallTreeError, TraceRow, apply_nesting, cross_check_root,
+                                     parent_path, parse_trace_path, reconstruct)
+from extended_bench.flows import build_flow_graph
+from extended_bench.trace_model import RECEIPT_OK, NormalizedTx
 
 from conftest import ADDR, H
 

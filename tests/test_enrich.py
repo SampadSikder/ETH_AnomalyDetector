@@ -9,10 +9,10 @@ from __future__ import annotations
 
 import pytest
 
-from txbench import bq
-from txbench.cache import CacheStore
-from txbench.enrich import (CACHE_METHOD, Pilot, cached_rows, partition_cached, rows_to_traces,
-                            store_rows, tracer_config_for)
+from extended_bench import bq
+from extended_bench.cache import CacheStore
+from extended_bench.enrich import (CACHE_METHOD, Pilot, cached_rows, partition_cached,
+                                   rows_to_traces, store_rows, tracer_config_for)
 
 from conftest import ADDR, H
 
@@ -64,13 +64,13 @@ def _coverage_fixture(tmp_path):
 
 def test_the_default_selection_is_still_only_the_blocked_transactions(tmp_path):
     """Extending the command must not quietly widen the pilot."""
-    from txbench.enrich import select_pilot
+    from extended_bench.enrich import select_pilot
     layout, manifest = _coverage_fixture(tmp_path)
     assert select_pilot(layout, manifest, detector="defiguard").hashes == [H(1)]
 
 
 def test_selecting_all_takes_every_transaction_whatever_its_verdict(tmp_path):
-    from txbench.enrich import select_pilot
+    from extended_bench.enrich import select_pilot
     layout, manifest = _coverage_fixture(tmp_path)
     everything = select_pilot(layout, manifest, detector="defiguard", select="all")
     assert sorted(everything.hashes) == sorted([H(1), H(2), H(3)])
@@ -79,7 +79,7 @@ def test_selecting_all_takes_every_transaction_whatever_its_verdict(tmp_path):
 
 
 def test_an_unknown_selection_is_refused(tmp_path):
-    from txbench.enrich import select_pilot
+    from extended_bench.enrich import select_pilot
     layout, manifest = _coverage_fixture(tmp_path)
     with pytest.raises(Exception) as caught:
         select_pilot(layout, manifest, detector="defiguard", select="everything")
@@ -287,7 +287,7 @@ def test_warehouse_objects_survive_the_cache_as_the_same_values():
     from datetime import datetime, timezone
     from decimal import Decimal
     import json as _json
-    from txbench.enrich import jsonable_rows
+    from extended_bench.enrich import jsonable_rows
 
     raw = [{
         "tx_hash": H(1),
@@ -316,7 +316,7 @@ def test_warehouse_objects_survive_the_cache_as_the_same_values():
 def test_a_lossless_wei_string_is_not_rounded_through_a_float():
     """10**18 + 1 differs from 10**18 only beyond a float's mantissa."""
     from decimal import Decimal
-    from txbench.enrich import jsonable
+    from extended_bench.enrich import jsonable
     assert jsonable(Decimal("1000000000000000001")) == "1000000000000000001"
     assert rows_to_traces([{"tx_hash": H(1), "call_path": "0",
                             "value": jsonable(Decimal("1000000000000000001"))}
@@ -326,7 +326,7 @@ def test_a_lossless_wei_string_is_not_rounded_through_a_float():
 def test_storing_rows_normalises_whatever_it_is_handed(tmp_path):
     """The cache is the thing that cannot take a datetime, so it converts."""
     from datetime import datetime, timezone
-    from txbench.enrich import store_rows
+    from extended_bench.enrich import store_rows
     store = CacheStore(tmp_path / "blobs", tmp_path / "index.sqlite")
     store_rows(store, 1, H(7), TABLE,
                [{"tx_hash": H(7), "call_path": [],
@@ -371,7 +371,7 @@ def test_a_table_without_action_init_cannot_supply_init_bytes():
 
 def test_only_creation_frames_below_the_root_are_selected_as_gaps(tmp_path):
     """A root creation frame needs no query: the transaction input is its init."""
-    from txbench.enrich import select_init_gaps
+    from extended_bench.enrich import select_init_gaps
     store = CacheStore(tmp_path / "blobs", tmp_path / "index.sqlite")
     store_rows(store, 1, H(3), TABLE, [
         {"tx_hash": H(3), "call_path": [], "trace_type": "create", "input": None},
@@ -386,7 +386,7 @@ def test_only_creation_frames_below_the_root_are_selected_as_gaps(tmp_path):
 
 
 def test_patching_init_fills_only_what_is_empty_and_never_appends(tmp_path):
-    from txbench.enrich import patch_cached_init
+    from extended_bench.enrich import patch_cached_init
     store = CacheStore(tmp_path / "blobs", tmp_path / "index.sqlite")
     store_rows(store, 1, H(4), TABLE, [
         {"tx_hash": H(4), "call_path": [0], "trace_type": "create", "input": None},
@@ -408,8 +408,8 @@ def test_patching_init_fills_only_what_is_empty_and_never_appends(tmp_path):
 def test_a_frame_already_filled_by_the_release_is_not_fetched_again():
     """The cache stays null where the release supplied the bytes, so the gap
     has to be measured on the assembled record, not on the cached rows."""
-    from txbench.enrich import hashes_missing_creation_input
-    from txbench.trace_model import CallFrame, RECEIPT_OK, NormalizedTx
+    from extended_bench.enrich import hashes_missing_creation_input
+    from extended_bench.trace_model import CallFrame, RECEIPT_OK, NormalizedTx
 
     def tx_with(frames):
         return NormalizedTx(chain_id=1, tx_hash=H(1), from_address=ADDR(1),
@@ -537,7 +537,7 @@ def test_an_empty_result_is_cached_so_a_no_match_is_not_refetched(tmp_path):
 
 
 def test_the_cache_key_is_neutral_and_names_the_source(tmp_path):
-    from txbench.enrich import cache_ref
+    from extended_bench.enrich import cache_ref
     ref = cache_ref(1, H(4), TABLE)
     path = str(ref.relative_path())
     assert CACHE_METHOD in path
@@ -577,8 +577,8 @@ def test_a_blocked_transaction_is_unblocked_when_paths_arrive(tx_of):
     The root's own fields must match the local envelope, or the cross-check
     rejects the rows - so the root row is built from the record itself.
     """
-    from txbench.enrich import rebuild_one
-    from txbench.flows import build_flow_graph
+    from extended_bench.enrich import rebuild_one
+    from extended_bench.flows import build_flow_graph
 
     tx = tx_of(5)
     before = build_flow_graph(tx)
@@ -603,7 +603,7 @@ def test_a_blocked_transaction_is_unblocked_when_paths_arrive(tx_of):
 
 def test_a_committed_looking_call_under_a_reverted_parent_is_dropped(tx_of):
     """Same rows, one path changed: now the 500 wei never moved."""
-    from txbench.enrich import rebuild_one
+    from extended_bench.enrich import rebuild_one
 
     tx = tx_of(5)
     rows = _warehouse_rows(tx.tx_hash, [
@@ -619,7 +619,7 @@ def test_a_committed_looking_call_under_a_reverted_parent_is_dropped(tx_of):
 
 
 def test_a_hash_with_no_warehouse_rows_still_gets_a_coverage_row(tx_of, tmp_path):
-    from txbench.enrich import rebuild_one, write_enrichment_report
+    from extended_bench.enrich import rebuild_one, write_enrichment_report
     import pandas as pd
 
     frame = pd.DataFrame({

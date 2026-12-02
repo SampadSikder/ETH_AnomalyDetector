@@ -1,4 +1,4 @@
-# Project configuration. Code defaults live in src/txbench/config.py; anything
+# Project configuration. Code defaults live in src/extended_bench/config.py; anything
 # set here overrides them, and `bench collect` logs the effective settings and
 # writes them into the cost report.
 #
@@ -75,3 +75,13 @@ disabled_methods = ["debug_traceTransaction", "trace_transaction"]
 [providers.drpc.method_units]
 _default = 1
 eth_chainId = 0
+
+[bigquery]
+# The free public Ethereum traces table used to backfill call nesting.
+table = "bigquery-public-data.goog_blockchain_ethereum_mainnet_us.traces"
+# Total bytes this project may bill across all runs, enforced per job through
+# maximum_bytes_billed. Left unset on purpose: with no budget, `bench
+# enrich-traces` dry-runs, prints the exact collection command and stops.
+# total_byte_budget = 10_000_000_000
+# The billing project comes from this environment variable (see .env.example).
+project_var = "GOOGLE_CLOUD_PROJECT"

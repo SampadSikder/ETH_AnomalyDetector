@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import pandas as pd
 
-from txbench.splits import (TEST, TRAIN, VALIDATION, audit_split, corrected_split,
-                            make_validation_partition, verify)
+from extended_bench.splits import (TEST, TRAIN, VALIDATION, audit_split, corrected_split,
+                                   make_validation_partition, verify)
 
 
 def test_every_fixture_split_is_audited(manifest):

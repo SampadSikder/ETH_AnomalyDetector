@@ -10,10 +10,10 @@ import pytest
 
 from conftest import H, REPO
 
-from txbench import evaluate as E
-from txbench.flows import FlowEdge, FlowGraph, NATIVE_ASSET
-from txbench.models import PredictionRow, write_predictions_csv
-from txbench.models import defiguard_gnn as G
+from extended_bench import evaluate as E
+from extended_bench.flows import FlowEdge, FlowGraph, NATIVE_ASSET
+from extended_bench.models import PredictionRow, write_predictions_csv
+from extended_bench.models import defiguard_gnn as G
 
 torch = pytest.importorskip("torch", reason="the model runs need torch")
 
@@ -117,7 +117,7 @@ def test_the_scaler_is_fitted_on_training_graphs_only():
 # --- FT-Transformer -----------------------------------------------------------
 
 def test_the_feature_view_keeps_identifiers_and_labels_out_of_the_inputs():
-    from txbench.models import ft_transformer as F
+    from extended_bench.models import ft_transformer as F
     features = REPO / "data" / "features"
     if not (features / "full_calls_receipt" / "vocab_temporal.json").is_file():
         pytest.skip("no built feature view in this checkout")
@@ -130,7 +130,7 @@ def test_the_feature_view_keeps_identifiers_and_labels_out_of_the_inputs():
 
 
 def test_the_transformer_reads_only_the_cls_token_and_is_deterministic():
-    from txbench.models import ft_transformer as F
+    from extended_bench.models import ft_transformer as F
     model = F.FTTransformer(6, d_token=8, n_blocks=1, n_heads=2, seed=3).eval()
     x = np.arange(12, dtype=np.float32).reshape(2, 6)
     first = F.predict(model, x)
@@ -180,7 +180,7 @@ def test_a_frozen_threshold_is_applied_verbatim(tmp_path):
 # --- BlockScan assets ---------------------------------------------------------
 
 def test_a_missing_blockscan_asset_is_named_with_where_it_comes_from(tmp_path):
-    from txbench.models import blockscan_run as B
+    from extended_bench.models import blockscan_run as B
     report = B.asset_report(tmp_path)
     assert report["complete"] is False
     assets = {m["asset"] for m in report["missing"]}
@@ -191,21 +191,21 @@ def test_a_missing_blockscan_asset_is_named_with_where_it_comes_from(tmp_path):
 
 
 def test_the_device_shims_are_declared_and_the_xformers_stub_refuses_use():
-    from txbench.models import blockscan_score as S
+    from extended_bench.models import blockscan_score as S
     assert len(S.SHIMS) == 3
     assert all(shim["reason"] for shim in S.SHIMS)
     assert any("xformers" in shim["target"] for shim in S.SHIMS)
 
 
 def test_a_tx_path_maps_back_to_its_key():
-    from txbench.models import blockscan_run as B
+    from extended_bench.models import blockscan_run as B
     assert B.key_of_path(f"/work/test/{H(1)}.json\n", 1) == f"1:{H(1)}"
 
 
 def test_staging_writes_the_authors_shape_and_maps_back(tmp_path, tx_of):
     """The staged file is `{tx_hash: [record]}`, keyed so tx_path.txt maps back."""
-    from txbench.adapters.blockscan_smoke import to_blockscan_record
-    from txbench.models import blockscan_run as B
+    from extended_bench.adapters.blockscan_smoke import to_blockscan_record
+    from extended_bench.models import blockscan_run as B
 
     tx = tx_of(1)
     staged, failures = B.stage_records([(tx.tx_key, tx)], {tx.tx_key: "train"}, tmp_path,
@@ -223,7 +223,7 @@ def test_staging_writes_the_authors_shape_and_maps_back(tmp_path, tx_of):
 
 
 def test_a_record_without_a_partition_is_a_failure_not_a_silent_drop(tmp_path, tx_of):
-    from txbench.models import blockscan_run as B
+    from extended_bench.models import blockscan_run as B
     tx = tx_of(1)
     staged, failures = B.stage_records([(tx.tx_key, tx), ("1:0xdeadbeef", None)],
                                        {tx.tx_key: "test"}, tmp_path,
@@ -233,7 +233,7 @@ def test_a_record_without_a_partition_is_a_failure_not_a_silent_drop(tmp_path, t
 
 
 def test_the_truncation_summary_counts_what_the_model_never_saw():
-    from txbench.models import blockscan_run as B
+    from extended_bench.models import blockscan_run as B
     rows = [PredictionRow(tx_key=f"1:{H(1)}", model="blockscan", version="v", split="test",
                           score=3.0,
                           extra={"tokens_before_truncation": 5000, "tokens_scored": 1024,

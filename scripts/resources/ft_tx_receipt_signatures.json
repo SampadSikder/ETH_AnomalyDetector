@@ -1,0 +1,473 @@
+{
+ "about": "Candidate text signatures for the selector and topic tokens of the reported FT-Transformer (tx-receipt view), exactly as the public signature database returned them. A candidate is only a preimage claim: scripts/ft_feature_audit.py re-hashes every candidate with Keccak-256 and uses it only if it reproduces the token's bytes. A match names the function or event the bytes hash from; it does not identify the contract that was called or that emitted the log.",
+ "event": {
+  "0x00058a56ea94653cdf4f152d227ace22d4c00ad99e2a43f58cb7d9e3feb295f2": [
+   "ReserveUsedAsCollateralEnabled(address,address)"
+  ],
+  "0x02b04ae5f7be9ca7c103293a2aa15f3c339d15d6eda53b721fef7b0e609c831a": [
+   "TroveIndexUpdated(address,uint256)"
+  ],
+  "0x02d7e648dd130fc184d383e55bb126ac4c9c60e8f94bf05acdf557ba2d540b47": [
+   "Deposit(address,uint256,uint256,address)"
+  ],
+  "0x05f2eeda0e08e4b437f487c8d7d29b14537d15e3488170dc3de5dbdf8dac4684": [
+   "Repay(address,address,uint256)"
+  ],
+  "0x06b541ddaa720db2b10a4d0cdac39b8d360425fc073085fac19bc82614677987": [
+   "Sent(address,address,address,uint256,bytes,bytes)"
+  ],
+  "0x0afd74a2a0a78f6c15e41029f44995ee023fe49276f44a4b2b2cf674829362e6": [
+   "RequestWithdraw(address,uint256)"
+  ],
+  "0x0c396cd989a39f4459b5fa1aed6a9a8dcdbc45908acfd67e028cd568da98982c": [
+   "Burn(address,int24,int24,uint128,uint256,uint256)"
+  ],
+  "0x0d3648bd0f6ba80134a33ba9275ac585d9d315f0ad8355cddefde31afa28d0e9": [
+   "PairCreated(address,address,address,uint256)"
+  ],
+  "0x0d7d75e01ab95780d3cd1c8ec0dd6c2ce19e3a20427eec8bf53283b6fb8e95f0": [
+   "FlashLoan(address,address,uint256,uint256)"
+  ],
+  "0x0f6672f78a59ba8e5e5b5d38df3ebc67f3c792e2c9259b8d97d7f00dd78ba1b3": [
+   "TransformedERC20(address,address,address,uint256,uint256)"
+  ],
+  "0x13ed6866d4e1ee6da46f845c46d7e54120883d75c5ea9a2dacc1c4ca8984ab80": [
+   "Borrow(address,uint256,uint256,uint256)"
+  ],
+  "0x19b47279256b2a23a1665c810c8d55a1758940ee09377d4f8d26497a3577dc83": [
+   "Swap(address,address,int256,int256,uint160,uint128,int24,uint128,uint128)"
+  ],
+  "0x1a2a22cb034d26d1854bdc6666a5b91fe25efbbb5dcad3b0355478d6f5c362a1": [
+   "RepayBorrow(address,address,uint256,uint256,uint256)"
+  ],
+  "0x1c0971b8e0f7bb4e90bdbd87cfe682c36c383e2fc3dc4716ecc02771186293cc": [
+   "EnterMarket(address,address)"
+  ],
+  "0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbbad1": [
+   "Sync(uint112,uint112)"
+  ],
+  "0x1e090bfa40abafd9102cc09ab955b704519a275c8e78b2549f66c1b4439ce9d7": [
+   "RequestDonate(address,uint256)"
+  ],
+  "0x1fc3ecc087d8d2d15e23d0032af5a47059c3892d003d8e139fdcb6bb327c99a6": [
+   "DistributedBorrowerComp(address,address,uint256,uint256)"
+  ],
+  "0x2170c741c41531aec20e7c107c24eecfdd15e69c9bb0a8dd37b1840b9e0b207b": [
+   "Swap(bytes32,address,address,uint256,uint256)"
+  ],
+  "0x258be119f0bb402a931bfc28de6236747c14f2a56e87e9e7fe5151976b65e5a0": [
+   "RequestLiquidate(address,address,address,address,uint256,uint256)"
+  ],
+  "0x26f55a85081d24974e85c6c00045d0f0453991e95873f52bff0d21af4079a768": [
+   "AddLiquidity(address,uint256[2],uint256[2],uint256,uint256)"
+  ],
+  "0x298637f684da70674f26509b10f07ec2fbc77a335ab1e7d6215a4b2484d8bb52": [
+   "LiquidateBorrow(address,address,uint256,address,uint256)"
+  ],
+  "0x2b627736bca15cd5381dcf80b0bf11fd197d01a037c52b927a881a10fb73ba61": [
+   "Supply(address,address,address,uint256,uint16)"
+  ],
+  "0x2caecd17d02f56fa897705dcc740da2d237c373f70686f4e0d9bd3bf0400ea7a": [
+   "DistributedSupplierComp(address,address,uint256,uint256)"
+  ],
+  "0x2f00e3cdd69a77be7ed215ec7b2a36784dd158f921fca79ac29deffa353fe6ee": [
+   "Mint(address,address,uint256,uint256)"
+  ],
+  "0x2f2d732e1a7a15fe7a2e51d3482efe83ff791579cebc5e3cd12cd2064374bc7f": [
+   "AssetStatus(address,uint256,uint256,uint96,uint256,uint256,int96,uint256)"
+  ],
+  "0x3115d1449a7b732c986cba18244e897a450f61e1bb8d589cd2e69e6c8924f9f7": [
+   "Withdraw(address,address,address,uint256)"
+  ],
+  "0x312a5e5e1079f5dda4e95dbbd0b908b291fd5b992ef22073643ab691572c5b52": [
+   "Borrow(address,address,uint256)"
+  ],
+  "0x335721b01866dc23fbee8b6b2c7b1e14d6f05c28cd35a2c934239f94095602a0": [
+   "NewResolver(bytes32,address)"
+  ],
+  "0x342693d2465f6f44931e41128424a0227e0cbc69d1c3917a839e6de71696d44c": [
+   "CollateralSent(address,uint256)"
+  ],
+  "0x34660fc8af304464529f48a778e03d03e4d34bcd5f9b6f0cfbf3cd238c642f7f": [
+   "Swap(uint16,uint256,address,uint256,uint256,uint256,uint256,uint256)"
+  ],
+  "0x3ab23ab0d51cccc0c3085aec51f99228625aa1a922b3a8ca89a26b0f2027a1a5": [
+   "MarketEntered(address,address)"
+  ],
+  "0x3b4da69f00000000000000000000000000000000000000000000000000000000": [],
+  "0x3d0ce9bfc3ed7d6862dbb28b2dea94561fe714a1b4d019aa8af39730d1ad7c3d": [
+   "SafeReceived(address,uint256)"
+  ],
+  "0x44c58d81365b66dd4b1a7f36c25aa97b8c71c361ee4937adc1a00000227db5dd": [
+   "ReserveUsedAsCollateralDisabled(address,address)"
+  ],
+  "0x458f5fa412d0f69b08dd84872b0215675cc67bc1d5b6fd93300a1c3878b86196": [
+   "Mint(address,address,uint256,uint256,uint256)"
+  ],
+  "0x49995e5dd6158cf69ad3e9777c46755a1a826a446c6416992167462dad033b2a": [
+   "Burn(address,uint256,uint256)"
+  ],
+  "0x4beccb90f994c31aced7a23b5611020728a23d8ec5cddd1a3e9d97b96fda8666": [
+   "BalanceTransfer(address,address,uint256,uint256)"
+  ],
+  "0x4c209b5fc8ad50758f13e2e1088ba56a560dff690a1c6fef26394f4c03821c4f": [
+   "Mint(address,uint256,uint256)"
+  ],
+  "0x4cdde6e09bb755c9a5589ebaec640bbfedff1362d4b255ebf8339782b9942faa": [
+   "Repay(address,address,address,uint256)"
+  ],
+  "0x4cf25bc1d991c17529c25213d3cc0cda295eeaad5f13f361969b12ea48015f90": [
+   "Burn(address,address,uint256,uint256,uint256)"
+  ],
+  "0x4dec04e750ca11537cabcd8a9eab06494de08da3735bc8871cd41250e190bc04": [
+   "AccrueInterest(uint256,uint256,uint256,uint256)"
+  ],
+  "0x52d7d861f09ab3d26239d492e8968629f95e9e318cf0b73bfddc441522a15fd2": [
+   "AddrChanged(bytes32,address)"
+  ],
+  "0x5548c837ab068cf56a2c2479df0882a4922fd203edb7517321831d95078c5f62": [
+   "Deposit(address,address,uint256)"
+  ],
+  "0x59cfd0cd754bc5748b6770e94a4ffa5f678d885cb899dcfadc5734edb97c67ab": [
+   "TroveCreated(address,uint256)"
+  ],
+  "0x5d032cf8244d18503d44f7171954f352ff41fa2df69660eb897f4db36efe808e": [
+   "BorrowingFeePaid(address,uint256)"
+  ],
+  "0x5d624aa9c148153ab3446c1b154f660ee7701e549fe9b62dab7171b1c80e6fa2": [
+   "Burn(address,address,uint256,uint256)"
+  ],
+  "0x631042c832b07452973831137f2d73e395028b44b250dedc5abb0ee766e168ac": [
+   "FlashLoan(address,address,address,uint256,uint256,uint16)"
+  ],
+  "0x65412581168e88a1e60c6459d7f44ae83ad0832e670826c05a4e2476b57af752": [
+   "AddressChanged(bytes32,uint256,bytes)"
+  ],
+  "0x6939f93e3f21cf1362eb17155b740277de5687dae9a83a85909fd71da95944e7": [
+   "SendCredits(uint16,uint256,uint256,uint256)"
+  ],
+  "0x6bac5e0eb3c44eb03a60ab11ec3a2c051771616aecadbcfff2630aabae520382": [
+   "TotalStakesUpdated(uint256)"
+  ],
+  "0x7053340faeaa787c14d517bde5b7f4f7e1ebc393c59b246723598563d39af9ed": [
+   "RequestMint(address,uint256)"
+  ],
+  "0x7a53080ba414158be7ec69b987b5fb7d07dee101fe85488f0853ae16239d0bde": [
+   "Mint(address,address,int24,int24,uint128,uint256,uint256)"
+  ],
+  "0x7bfdfdb5e3a3776976e53cb0607060f54c5312701c8cba1155cc4d5394440b38": [
+   "AssetSwapped(bytes32,address,address,address,uint256,uint256,uint256)"
+  ],
+  "0x7fcf532c15f0a6db0bd6d0e038bea71d30d808c7d98cb3bf7268a95bf5081b65": [
+   "Withdrawal(address,uint256)"
+  ],
+  "0x804c9b842b2748a22bb64b345453a3de7ca54a6ca45ce00d415894979e22897a": [
+   "ReserveDataUpdated(address,uint256,uint256,uint256,uint256,uint256)"
+  ],
+  "0x860f8d2f0c74dd487e89e2883e3b25b8159ce1e1b3433a291cba7b82c508f3bc": [
+   "LastFeeOpTimeUpdated(uint256)"
+  ],
+  "0x875352fb3fadeb8c0be7cbbe8ff761b308fa7033470cd0287f02f3436fd76cb9": [
+   "AccrueInterest(uint256,uint256,uint256)"
+  ],
+  "0x8b3e96f2b889fa771c53c981b40daf005f63f637f1869f707052d15a3dd97140": [
+   "TokenExchange(address,int128,uint256,int128,uint256)"
+  ],
+  "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0": [
+   "OwnershipTransferred(address,address)"
+  ],
+  "0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925": [
+   "Approval(address,address,uint256)"
+  ],
+  "0x8d3ee0df6a4b7e82a7f20a763f1c6826e6176323e655af64f32318827d2112d4": [
+   "SendMsg(uint8,uint64)"
+  ],
+  "0x92ccf450a286a957af52509bc1c9939d1a6a481783e142e41e2499f0bb66ebc6": [
+   "Withdrawn(address,uint256,uint256)"
+  ],
+  "0x96a25c8ce0baabc1fdefd93e9ed25d8e092a3332f3aa9a41722b5697231d1d1a": [
+   "Submitted(address,uint256,address)"
+  ],
+  "0x9b1bfa7fa9ee420a16e124f794c35ac9f90472acc99140eb2f6447c714cad8eb": [
+   "Withdraw(address,address,uint256)"
+  ],
+  "0x9d9af8e38d66c62e2c12f0225249fd9d721c54b83f48d9352c97c6cacdcb6f31": [
+   "OrderFulfilled(bytes32,address,address,address,(uint8,address,uint256,uint256)[],(uint8,address,uint256,uint256,address)[])"
+  ],
+  "0x9d9c909296d9c674451c0c24f02cb64981eb3b727f99865939192f880a755dcb": [
+   "TransferShares(address,address,uint256)"
+  ],
+  "0x9e96dd3b997a2a257eec4df9bb6eaf626e206df5f543bd963682d143300be310": [
+   "RemoveLiquidityOne(address,uint256,uint256)"
+  ],
+  "0xa534c8dbe71f871f9f3530e97a74601fea17b426cae02e1c5aee42c96c784051": [
+   "Repay(address,address,address,uint256,bool)"
+  ],
+  "0xab5515522df06610b9fbcbbbd8416018226aca39364adcf5524751fcfef40ae5": [
+   "RequestDeposit(address,uint256)"
+  ],
+  "0xb0c632f55f1e1b3b2c3d82f41ee4716bb4c00f0f5d84cdafc141581bb8757a4f": [
+   "RelayerParams(bytes,uint16)"
+  ],
+  "0xb2e76ae99761dc136e598d4a629bb347eccb9532a5f8bbd72e18467c3c34cc98": [
+   "TokenExchange(address,uint256,uint256,uint256,uint256)"
+  ],
+  "0xb3d987963d01b2f68493b4bdb130988f157ea43070d4ad840fee0466ed9370d9": [
+   "NameRegistered(uint256,address,uint256)"
+  ],
+  "0xbb123b5c06d5408bbea3c4fef481578175cfb432e3b482c6186f02ed9086585b": [
+   "UserIndexUpdated(address,address,uint256)"
+  ],
+  "0xbb35783b00000000000000000000000000000000000000000000000000000000": [],
+  "0xbba0f1d6fb8b9abe2bbc543b7c13d43faba91c6f78da4700381c94041ac7267d": [
+   "Liquidation(address,address,address,address,uint256,uint256,uint256,uint256,uint256)"
+  ],
+  "0xbdbdb71d7860376ba52b25a5028beea23581364a40522f6bcfb86bb1f2dca633": [
+   "Flash(address,address,uint256,uint256,uint256,uint256)"
+  ],
+  "0xbeee1e6e7fe307ddcf84b0a16137a4430ad5e2480fc4f4a8e250ab56ccd7630d": [
+   "Swap(string,address)"
+  ],
+  "0xc3770d654ed33aeea6bf11ac8ef05d02a6a04ed4686dd2f624d853bbec43cc8b": [
+   "TroveUpdated(address,uint256,uint256,uint256,uint8)"
+  ],
+  "0xc3d58168c5ae7397731d063d5bbf3d657854427343f4c083240f7aacaa2d0f62": [
+   "TransferSingle(address,address,address,uint256,uint256)"
+  ],
+  "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67": [
+   "Swap(address,address,int256,int256,uint160,uint128,int24)"
+  ],
+  "0xc437f324d85e369394148dd9d62f98f534b382e01ed3dd2eb98138fb6d3ab49a": [
+   "TroveSnapshotsUpdated(uint256,uint256)"
+  ],
+  "0xc454ee9b76c52f782a256af821b857ca6e125d1e3333bcede402fec2bed9600c": [
+   "BaseRateUpdated(uint256)"
+  ],
+  "0xc6a377bfc4eb120024a8ac08eef205be16b817020812c73223e81d1bdb9708ec": [
+   "Permit(address,address,address,uint160,uint48,uint48)"
+  ],
+  "0xc6a898309e823ee50bac64e45ca8adba6690e99e7841c45d754e2a38e9019d9b": [
+   "Borrow(address,address,address,uint256,uint256,uint256,uint16)"
+  ],
+  "0xc76f1b4fe4396ac07a9fa55a415d4ca430e72651d37d3401f3bed7cb13fc4f12": [
+   "FlashLoan(address,address,uint256)"
+  ],
+  "0xce0457fe73731f824cc272376169235128c118b49d344817417c6d108d155e82": [
+   "NewOwner(bytes32,bytes32,address)"
+  ],
+  "0xcfc24166db4bb677e857cacabd1541fb2b30645021b27c5130419589b84db52b": [
+   "NodeRemoved(address)"
+  ],
+  "0xd013ca23e77a65003c2c659c5442c00c805371b7fc1ebd4c206c41d1536bd90b": [
+   "TokenExchangeUnderlying(address,int128,uint256,int128,uint256)"
+  ],
+  "0xd0a8bb1b09927c3a79ace14b798a3d0415da6d49dfec886c7105250818d44705": [
+   "RequestRepay(address,uint256)"
+  ],
+  "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822": [
+   "Swap(address,uint256,uint256,uint256,uint256,address)"
+  ],
+  "0xdcbc1c05240f31ff3ad067ef1ee35ce4997762752e3a095284754544f4c709d7": [
+   "Deposit(address,address,uint256,uint256)"
+  ],
+  "0xdccd412f0b1252819cb1fd330b93224ca42612892bb3f4f789976e6d81936496": [
+   "Burn(address,uint256,uint256,address)"
+  ],
+  "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef": [
+   "Transfer(address,address,uint256)"
+  ],
+  "0xde6857219544bb5b7746f48ed30be6386fefc61b2f864cacf559893bf50fd951": [
+   "Deposit(address,address,address,uint256,uint16)"
+  ],
+  "0xdf21c415b78ed2552cc9971249e32a053abce6087a0ae0fbf3f78db5174a3493": [
+   "AssignJob(uint256)"
+  ],
+  "0xe02b43adbee0c123de070a04554a71877a0007e2fc161466299cae3c094fe82f": [
+   "NodeAdded(address,uint256)"
+  ],
+  "0xe1fffcc4923d04b559f4d29a8bfc6cda04eb5b0d3c460751c2402c5c5cc9109c": [
+   "Deposit(address,uint256)"
+  ],
+  "0xe413a321e8681d831f4dbccbca790d2952b56f977908e45be37335533e005286": [
+   "LiquidationCall(address,address,address,uint256,uint256,address,bool)"
+  ],
+  "0xe59e71a14fe90157eedc866c4f8c767d3943d6b6b2e8cd64dddcc92ab4c55af8": [
+   "BridgeFill(bytes32,address,address,uint256,uint256)"
+  ],
+  "0xe5b754fb1abb7f01b499791d0b820ae3b6af3424ac1c59768edb53f4ec31a929": [
+   "Redeem(address,uint256,uint256)"
+  ],
+  "0xe9bded5f24a4168e4f3bf44e00298c993b22376aad8c58c7dda9718a54cbea82": [
+   "Packet(bytes)"
+  ],
+  "0xef693bed00000000000000000000000000000000000000000000000000000000": [],
+  "0xefefaba5e921573100900a3ad9cf29f222d995fb3b6045797eaea7521bd8d6f0": [
+   "FlashLoan(address,address,address,uint256,uint8,uint256,uint16)"
+  ],
+  "0xf24e23eb00000000000000000000000000000000000000000000000000000000": [],
+  "0xf279e6a1f5e320cca91135676d9cb6e44ca8a08c0b88342bcdb1144f6511b568": [
+   "Withdraw(address,uint256,uint256)"
+  ],
+  "0xf37ac61c00000000000000000000000000000000000000000000000000000000": [],
+  "0xfbde797d201c681b91056529119e0b02407c7bb96a4a2c75c01fc9667232c8db": [
+   "Withdraw(address,address,address,uint256,uint256)"
+  ]
+ },
+ "function": {
+  "0x00000000": [
+   "fulfillBasicOrder_efficient_6GL6yc((address,uint256,uint256,address,address,address,uint256,uint256,uint8,uint256,uint256,bytes32,uint256,bytes32,bytes32,uint256,(uint256,address)[],bytes))",
+   "createCollectionN2M_000oEFvt(bytes,bytes32,bytes32)",
+   "opPoke_optimized_397084999((uint128,uint32),(bytes32,address,bytes),(uint8,bytes32,bytes32))",
+   "f7836435186477227(address)",
+   "relay0JqUC4ht0CQz()",
+   "wfjizxua(uint256,uint256[])",
+   "multiEbVLjf(address[],uint256[])",
+   "call_g0oyU7o(address,uint256,bytes32,bytes)",
+   "execute_44g58pv()",
+   "ROOT4146650865()",
+   "mintEfficientN2M_001Z5BWH()",
+   "unknownA_3306129543710()",
+   "selfCallPayVerifyCall537021665()",
+   "buyAndFree22457070633(uint256)",
+   "createBasicEdition_efficient_d3ea1b36((string,string),address,bytes,bytes32,address[],bytes[])",
+   "jIUTh(bytes)",
+   "AaANwg8((address,address,address,uint136,uint40,uint40,uint24,uint8,uint256,bytes32,bytes32,uint256))",
+   "fillOrderWithEth_5cbdfc3((address,uint256,uint256),bytes32,bytes32)",
+   "wycpnbqcyf()",
+   "mint_d22vi9okr4w(address)",
+   "mint_efficient_7e80c46e(address,address,address,uint256)",
+   "takeAskSingle_nrRSq(((address,address,bytes32,uint256,uint256,uint8,(address,uint16),uint256),(uint256,bytes32[],(uint256,uint256,uint256,uint256),(uint256,uint256)),bytes,address))",
+   "MonkahmmXXXXXXXXXXXXACSKFIOY()",
+   "arb_wcnwzblucpyf()",
+   "batchLock_63efZf()",
+   "swap_611415377((address,address,bytes32),int128,bool,uint96,uint256)",
+   "poke_optimized_3923566589()",
+   "blockHashAmphithyronVersify(uint256)",
+   "blockHashAmarilloNonspontaneously(uint256)",
+   "blockHashAddendsInexpansible(uint256)",
+   "left_branch_block(uint32)",
+   "overdiffusingness(bytes,uint256,uint256,uint256,uint256)",
+   "get_block_hash_257335279069929(uint256)",
+   "buy_bca86a0f(address,uint256,int256)",
+   "randallAteMySandwich_dbohban(uint256,address)",
+   "randall_was_here_eionbta(uint256)",
+   "randallAteMySandwich_bixiwot(uint256,uint256)",
+   "cehbdjakgfi(address,address,uint256,uint8)",
+   "abcei51243fdgjkh(bytes)",
+   "mev_abcd1g3ekj2f4ih5(bytes)",
+   "randallAteMySandwich_atrxxnf(bytes)",
+   "bdspwouamqsxyabc(uint256,bytes)",
+   "f09140466846285922(address,bytes)",
+   "adfepixw()",
+   "contrivedNameThatisVeryUnlikelyToBeFoundInTheWild_visd4o(address,uint256)",
+   "mint_1E7A63F40(uint256,bytes)",
+   "allowlistMint_36ACC56(uint256,bytes)",
+   "f00000000_bvvvdlt()",
+   "arb_ybtltp(uint256[])",
+   "randallsRevenge_ilxaotc()",
+   "blockHashAskewLimitary(uint256)",
+   "test2001551086()",
+   "mint_efficient_1268F998()",
+   "SolveThePuzzleOfCoastWithImpressionInNightAndSquallOnCayAndEndToVictory(address,bytes32)",
+   "relay3983571578()",
+   "optimized_routeFill921336808(bytes[],bytes,bytes)",
+   "BlazingIt4490597615()",
+   "randallAteMySandwich(uint256[],address[],uint8,uint256[],bool,bytes32,address,address[])",
+   "QKJ0gRzrmgZzBLWm(address,uint256,uint256,bytes)",
+   "fulfillBasicOrder_efficient_fGEoT((((uint8,address,uint256,uint256,uint256)[],(uint8,address,uint256,uint256,uint256,address)[],uint256,uint256,uint256,address,uint8),(bytes32,bytes32,uint8)))",
+   "pisnfmc(address,uint256,bytes)",
+   "relayERC202076776083()",
+   "fallback_NY7W41()",
+   "batchCreateEfficient_H6KNX6()",
+   "AutoCompound30d33f2265e154c31b7c8ba38ce7da3121b5a13d(uint256,bool)",
+   "smoothgranny_trlcmjudhk(uint256)",
+   "addChildAddress_EPEzCt7SLk(address,address)",
+   "run_Ozzfvp4CEc(address,bytes,uint256)",
+   "swap904369BE(address,bool,int256,uint256)",
+   "pledge_jwkilcxtschdbaaa()",
+   "executeTransaction5112088248(address,uint256,bytes,uint256,uint256,uint256)",
+   "locked_6416899205(uint256)",
+   "swap_6269342730()",
+   "trigger2618242932(address[],uint256[],bytes,uint256)",
+   "dgen1fxrdyw()",
+   "marku1XcC()",
+   "batchWithdraw_90385706483102(uint256)",
+   "deposit1812601963(uint256,address)",
+   "feedPrice_2PSOZva6()",
+   "feedPrices_yNsomt8H()",
+   "joshSwap_hFrGup0zBy0rThRNnx0bIT(address,uint256,uint256,address[])",
+   "execute_2271761017()",
+   "syncTerminal_8210439331(uint256[])",
+   "executeBatch_efficient_QsTZT9(bytes32,bytes,bytes)",
+   "f_a00690601b1(uint256,address,address,address,uint256,uint256,uint160,uint256)"
+  ],
+  "0x12aa3caf": [
+   "swap(address,(address,address,address,address,uint256,uint256,uint256),bytes,bytes)"
+  ],
+  "0x30f5d90e": [],
+  "0x3593564c": [
+   "execute(bytes,bytes[],uint256)"
+  ],
+  "0x568d8cd9": [
+   "performOperations(uint8[],uint256[],bytes[])"
+  ],
+  "0x5ae401dc": [
+   "multicall(uint256,bytes[])"
+  ],
+  "0x5f575529": [
+   "swap(string,address,uint256,bytes)",
+   "ripoffSwap_SfGuec(bytes)"
+  ],
+  "0x78e111f6": [
+   "executeFFsYo(address,bytes)"
+  ],
+  "0x791ac947": [
+   "swapExactTokensForETHSupportingFeeOnTransferTokens(uint256,uint256,address[],address,uint256)",
+   "join_tg_invmru_haha_2e12539(bool,uint256,address)",
+   "_SIMONdotBLACK_(int16,uint168,bytes10[],bool,uint40[])"
+  ],
+  "0x82be0b96": [],
+  "0x85b4a4fc": [],
+  "0x8f965d0e": [],
+  "0x9846cd9e": [
+   "yoink()"
+  ],
+  "0xa9059cbb": [
+   "transfer(address,uint256)",
+   "_____$_$__$___$$$___$$___$__$$(address,uint256)",
+   "many_msg_babbage(bytes1)",
+   "transfer(bytes4[9],bytes5[6],int48[11])",
+   "func_2093253501(bytes)",
+   "workMyDirefulOwner(uint256,uint256)",
+   "join_tg_invmru_haha_fd06787(address,bool)",
+   "fakeTransfer_4570999670(bytes)",
+   "transfer3112631958((address,uint256,bytes)[])",
+   "z75000129682300((address,uint256,bytes)[])",
+   "z81250554928297((address,bytes)[])",
+   "permit8355429682040(address,uint256)",
+   "transfer2087541014307389(address[],address[],address[],uint256[],bytes32[])",
+   "payout__08f7eh5g(uint256)",
+   "f7c139e4f(bytes)",
+   "x000000001e3ae974(bytes)"
+  ]
+ },
+ "lognote_function": {
+  "0x3b4da69f": [
+   "join(address,uint256)"
+  ],
+  "0xbb35783b": [
+   "move(address,address,uint256)"
+  ],
+  "0xef693bed": [
+   "exit(address,uint256)"
+  ],
+  "0xf24e23eb": [
+   "suck(address,address,uint256)"
+  ],
+  "0xf37ac61c": [
+   "heal(uint256)"
+  ]
+ },
+ "retrieved": "2026-12-02",
+ "source": "https://api.4byte.sourcify.dev/signature-database/v1/lookup (filter=false)"
+}

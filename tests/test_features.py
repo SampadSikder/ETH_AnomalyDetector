@@ -5,7 +5,7 @@ import pandas as pd
 
 from conftest import H
 
-from txbench import features as F
+from extended_bench import features as F
 
 
 def _sparse(records, view=F.VIEW_TX_RECEIPT):

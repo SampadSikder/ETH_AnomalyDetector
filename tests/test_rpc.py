@@ -12,9 +12,9 @@ from email.message import Message
 
 import pytest
 
-from txbench.config import M_RECEIPT, M_TX, ProviderConfig
-from txbench.errors import BudgetExceeded, ProviderError
-from txbench.rpc import Budget, Provider, RateLimiter
+from extended_bench.config import M_RECEIPT, M_TX, ProviderConfig
+from extended_bench.errors import BudgetExceeded, ProviderError
+from extended_bench.rpc import Budget, Provider, RateLimiter
 
 
 def _headers(**values) -> Message:
@@ -178,7 +178,7 @@ def test_status_never_exposes_the_key_or_the_url():
 
 
 def test_error_messages_are_redacted():
-    from txbench.credentials import redact, register_secret
+    from extended_bench.credentials import redact, register_secret
     register_secret("secret-key-value-1234567890")
     text = redact("failed calling https://example.invalid/v2/secret-key-value-1234567890")
     assert "secret-key-value" not in text

@@ -3,7 +3,7 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "txbench"
+name = "extended_bench"
 version = "0.1.0"
 description = "Historical Ethereum transaction benchmark: labeled cohort, cache-first collector, feature views, detector-input audit and evaluation."
 requires-python = ">=3.11"
@@ -18,16 +18,23 @@ dependencies = [
 
 [project.optional-dependencies]
 bigquery = ["google-cloud-bigquery>=3.17"]
+# The DeFiGuard reimplementation and the FT-Transformer baseline. CPU is
+# enough: the whole set is 1,632 transactions.
+models = ["torch>=2.2"]
 dev = ["pytest>=7.4"]
+# The scripts under scripts/: the FT-Transformer feature audit's diagnostic
+# XGBoost model and its figure, and the Markdown report templates
+# (scripts/templates/). Not needed by the benchmark itself.
+diagnostics = ["xgboost>=3.0", "matplotlib>=3.8", "jinja2>=3.1"]
 
 [project.scripts]
-bench = "txbench.cli:main"
+bench = "extended_bench.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-txbench = ["resources/*.json", "resources/*.yaml"]
+extended_bench = ["resources/*.json", "resources/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from txbench import evaluate as E
-from txbench.errors import EvaluationError
+from extended_bench import evaluate as E
+from extended_bench.errors import EvaluationError
 
 KEYS = [f"1:0x{i:064x}" for i in range(1, 9)]
 LABELS = {KEYS[0]: 1, KEYS[1]: 0, KEYS[2]: 1, KEYS[3]: 0,

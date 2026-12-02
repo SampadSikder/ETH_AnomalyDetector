@@ -3,10 +3,11 @@ from __future__ import annotations
 
 import pytest
 
-from txbench.cache import CacheRef, CacheStore
-from txbench.collect import build_plan, choose_pilot, estimate_cost, execute_plan, make_budget
-from txbench.config import M_RECEIPT, M_TX, load_config
-from txbench.rpc import build_providers
+from extended_bench.cache import CacheRef, CacheStore
+from extended_bench.collect import (build_plan, choose_pilot, estimate_cost, execute_plan,
+                                    make_budget)
+from extended_bench.config import M_RECEIPT, M_TX, load_config
+from extended_bench.rpc import build_providers
 
 
 def test_pilot_selection_is_deterministic(manifest):
@@ -61,7 +62,7 @@ def test_a_cached_request_is_not_planned_again(manifest, traces_dir, trace_statu
 
 def test_a_permanently_unsupported_request_is_not_retried(manifest, traces_dir, trace_status,
                                                           tmp_path):
-    from txbench.cache import UNSUPPORTED
+    from extended_bench.cache import UNSUPPORTED
     cfg = load_config()
     store = CacheStore(tmp_path)
     status = {f"1:{h}": (r.get("status") or "") for h, r in trace_status.items()}
@@ -77,7 +78,7 @@ def test_a_permanently_unsupported_request_is_not_retried(manifest, traces_dir, 
 
 
 def test_a_retryable_failure_is_planned_again(manifest, traces_dir, trace_status, tmp_path):
-    from txbench.cache import FAILED_RETRYABLE
+    from extended_bench.cache import FAILED_RETRYABLE
     cfg = load_config()
     store = CacheStore(tmp_path)
     status = {f"1:{h}": (r.get("status") or "") for h, r in trace_status.items()}

@@ -19,10 +19,10 @@ import pytest
 
 from conftest import FIXTURE_RELEASE, H
 
-from txbench import bq
-from txbench.cache import CacheStore
-from txbench.enrich import store_rows
-from txbench.paths import layout as make_layout
+from extended_bench import bq
+from extended_bench.cache import CacheStore
+from extended_bench.enrich import store_rows
+from extended_bench.paths import layout as make_layout
 
 SUBJECT = H(6)                      # four release frames, receipt committed
 TABLE = bq.DEFAULT_TABLE
@@ -96,7 +96,7 @@ def _coverage(layout, detector):
 
 def test_the_validator_uses_a_cached_nested_trace(seeded):
     """The regression: nesting recovered into the cache must reach the audit."""
-    from txbench.cli import cmd_validate_adapters
+    from extended_bench.cli import cmd_validate_adapters
     root, layout = seeded
     assert cmd_validate_adapters(_args(root)) == 0
 
@@ -115,7 +115,7 @@ def test_the_validator_uses_a_cached_nested_trace(seeded):
 
 def test_without_the_cache_the_same_records_are_blocked_on_nesting(seeded):
     """The negative control, so the test above cannot pass for another reason."""
-    from txbench.cli import cmd_validate_adapters
+    from extended_bench.cli import cmd_validate_adapters
     root, layout = seeded
     assert cmd_validate_adapters(_args(root, ignore_recovered_traces=True)) == 0
 
@@ -127,7 +127,7 @@ def test_without_the_cache_the_same_records_are_blocked_on_nesting(seeded):
 
 def test_independent_requirements_are_not_satisfied_by_a_recovered_tree(seeded):
     """A call tree is not opcodes, decoded arguments or an account kind."""
-    from txbench.cli import cmd_validate_adapters
+    from extended_bench.cli import cmd_validate_adapters
     root, layout = seeded
     cmd_validate_adapters(_args(root))
 
@@ -146,7 +146,7 @@ def test_release_payload_bytes_are_not_lost_when_a_tree_is_applied(seeded):
     CREATE or a SELFDESTRUCT - so whatever the release supplied has to be
     carried back onto the recovered frames.
     """
-    from txbench.cli import _assembled, _context
+    from extended_bench.cli import _assembled, _context
     root, layout = seeded
     args = _args(root)
     cfg, resolved = _context(args)
@@ -165,7 +165,7 @@ def test_release_payload_bytes_are_not_lost_when_a_tree_is_applied(seeded):
 
 def test_a_recovered_tree_whose_root_disagrees_is_refused(tmp_path, manifest):
     """A record describing a different transaction is worse than a flat one."""
-    from txbench.cli import cmd_validate_adapters
+    from extended_bench.cli import cmd_validate_adapters
     layout = make_layout(tmp_path)
     layout.ensure()
     manifest.to_parquet(layout.manifest, index=False)

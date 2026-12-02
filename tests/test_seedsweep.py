@@ -3,9 +3,9 @@ from __future__ import annotations
 
 import pytest
 
-from txbench import seedsweep as S
-from txbench.cli import _parse_seeds
-from txbench.errors import EvaluationError, TxBenchError
+from extended_bench import seedsweep as S
+from extended_bench.cli import _parse_seeds
+from extended_bench.errors import EvaluationError, ExtendedBenchError
 
 
 def population(n_attacks=6, n_negatives=14):
@@ -139,9 +139,9 @@ def test_seed_specs_parse_as_ranges_and_lists():
     assert _parse_seeds("42-51") == list(range(42, 52))
     assert _parse_seeds("42,44,43") == [42, 43, 44]
     assert _parse_seeds("42-44,50") == [42, 43, 44, 50]
-    with pytest.raises(TxBenchError):
+    with pytest.raises(ExtendedBenchError):
         _parse_seeds("51-42")
-    with pytest.raises(TxBenchError):
+    with pytest.raises(ExtendedBenchError):
         _parse_seeds("42,42")
-    with pytest.raises(TxBenchError):
+    with pytest.raises(ExtendedBenchError):
         _parse_seeds("")

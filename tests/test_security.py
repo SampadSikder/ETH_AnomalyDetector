@@ -13,7 +13,7 @@ from conftest import REPO
 # written out here: a literal "NAME=" in this file would make the scan below
 # flag itself.
 def _assignment_markers() -> tuple[str, ...]:
-    from txbench.credentials import CREDENTIAL_VARS
+    from extended_bench.credentials import CREDENTIAL_VARS
     return tuple(f"{name}{chr(61)}" for name in CREDENTIAL_VARS)
 
 
@@ -34,7 +34,7 @@ def test_dotenv_is_ignored_by_git():
 
 
 def test_example_env_documents_the_variables_with_blank_values():
-    from txbench.credentials import CREDENTIAL_VARS
+    from extended_bench.credentials import CREDENTIAL_VARS
     text = (REPO / ".env.example").read_text(encoding="utf-8")
     for name in CREDENTIAL_VARS:
         assert f"{name}=" in text
@@ -87,7 +87,7 @@ def test_reports_and_json_artifacts_carry_no_key():
 
 
 def test_provider_config_stores_only_the_variable_name():
-    from txbench.config import load_config
+    from extended_bench.config import load_config
     settings = load_config().effective_settings()
     rendered = json.dumps(settings)
     assert "url_template" not in rendered, "a URL template never reaches a report"
@@ -95,13 +95,13 @@ def test_provider_config_stores_only_the_variable_name():
 
 
 def test_redaction_covers_an_unregistered_key_in_a_url():
-    from txbench.credentials import redact
+    from extended_bench.credentials import redact
     text = redact("https://eth-mainnet.g.alchemy.com/v2/AbCdEf0123456789XYZ")
     assert "AbCdEf0123456789XYZ" not in text
 
 
 def test_dotenv_loading_does_not_override_the_shell(tmp_path, monkeypatch):
-    from txbench.credentials import ALCHEMY_KEY_VAR, load_dotenv
+    from extended_bench.credentials import ALCHEMY_KEY_VAR, load_dotenv
     # Built at runtime, so this file never contains a literal key assignment
     # for the scan above to find.
     (tmp_path / ".env").write_text(f"{ALCHEMY_KEY_VAR}{chr(61)}from-file\n", encoding="utf-8")
@@ -113,7 +113,7 @@ def test_dotenv_loading_does_not_override_the_shell(tmp_path, monkeypatch):
 
 
 def test_dotenv_file_is_not_rewritten(tmp_path):
-    from txbench.credentials import ALCHEMY_KEY_VAR, load_dotenv
+    from extended_bench.credentials import ALCHEMY_KEY_VAR, load_dotenv
     path = tmp_path / ".env"
     original = f"# keep me\n{ALCHEMY_KEY_VAR}{chr(61)}abc123xyz\n"
     path.write_text(original, encoding="utf-8")

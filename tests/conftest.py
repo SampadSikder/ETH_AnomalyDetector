@@ -27,13 +27,13 @@ def no_credentials(monkeypatch):
 
 @pytest.fixture
 def release():
-    from txbench.release import load_release
+    from extended_bench.release import load_release
     return load_release(FIXTURE_RELEASE)
 
 
 @pytest.fixture
 def imported(release):
-    from txbench.importer import import_labels
+    from extended_bench.importer import import_labels
     return import_labels(release, chain_id=1)
 
 
@@ -49,13 +49,13 @@ def traces_dir(release):
 
 @pytest.fixture
 def trace_status(release):
-    from txbench.upstream_status import load_trace_status
+    from extended_bench.upstream_status import load_trace_status
     return load_trace_status(release)
 
 
 @pytest.fixture
 def records(manifest, traces_dir, trace_status):
-    from txbench.assemble import records as build
+    from extended_bench.assemble import records as build
     return dict(build(manifest, traces_dir=traces_dir, store=None, trace_status=trace_status))
 
 

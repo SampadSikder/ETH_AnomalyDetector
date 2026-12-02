@@ -7,9 +7,9 @@ import pytest
 
 from conftest import H, REPO
 
-from txbench.adapters import SPECS, audit, coverage_table, enrichment_plan
-from txbench.adapters.base import (BLOCKED, PARTIAL, PROJECT_IMPL, PAPER_REIMPL, SCHEMA_CHECK,
-                                   UPSTREAM_DEGRADED, USABLE)
+from extended_bench.adapters import SPECS, audit, coverage_table, enrichment_plan
+from extended_bench.adapters.base import (BLOCKED, PARTIAL, PROJECT_IMPL, PAPER_REIMPL,
+                                          SCHEMA_CHECK, UPSTREAM_DEGRADED, USABLE)
 
 BLOCKSCAN_REPO = REPO / "data" / "upstream" / "detectors" / "blockscan"
 
@@ -108,7 +108,7 @@ def test_enrichment_plan_names_the_source_that_would_unblock_each_field(records)
 @pytest.mark.skipif(not BLOCKSCAN_REPO.is_dir(),
                     reason="the pinned BlockScan checkout is not present")
 def test_blockscan_entry_point_runs_but_is_labelled_degraded(tx_of):
-    from txbench.adapters.blockscan_smoke import run_smoke
+    from extended_bench.adapters.blockscan_smoke import run_smoke
     result = run_smoke(tx_of(1), BLOCKSCAN_REPO)
     assert result["ran"] is True, result.get("error")
     assert result["token_count"] > 0
@@ -129,7 +129,7 @@ def test_blockscan_entry_point_runs_but_is_labelled_degraded(tx_of):
 
 @pytest.mark.skipif(not BLOCKSCAN_REPO.is_dir(), reason="no pinned checkout")
 def test_blockscan_conversion_omits_zero_topic_logs_rather_than_crashing(tx_of):
-    from txbench.adapters.blockscan_smoke import run_smoke, to_blockscan_record
+    from extended_bench.adapters.blockscan_smoke import run_smoke, to_blockscan_record
     record = to_blockscan_record(tx_of(4))
     assert all(item["topics"] for item in record["logs"])
     result = run_smoke(tx_of(4), BLOCKSCAN_REPO)
@@ -143,7 +143,7 @@ def _blockscan_check(tx):
 
 
 def _frame(tx, call_type, input_hex):
-    from txbench.trace_model import CallFrame
+    from extended_bench.trace_model import CallFrame
     return CallFrame(index=len(tx.frames), call_type=call_type,
                      from_address=tx.frames[0].from_address,
                      to_address=tx.frames[0].to_address, value_wei=1,

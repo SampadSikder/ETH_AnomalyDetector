@@ -66,7 +66,7 @@ def test_upstream_splits_are_preserved(manifest):
 
 
 def test_cohort_digest_is_deterministic(release):
-    from txbench.importer import import_labels
+    from extended_bench.importer import import_labels
     first = import_labels(release, chain_id=1)
     second = import_labels(release, chain_id=1)
     assert first.cohort_sha256 == second.cohort_sha256
@@ -74,8 +74,8 @@ def test_cohort_digest_is_deterministic(release):
 
 
 def test_digest_changes_when_a_label_changes(imported):
-    from txbench.hashutil import cohort_digest
-    from txbench.importer import DIGEST_FIELDS
+    from extended_bench.hashutil import cohort_digest
+    from extended_bench.importer import DIGEST_FIELDS
     rows = imported.manifest.to_dict(orient="records")
     before = cohort_digest(rows, DIGEST_FIELDS)
     rows[0] = {**rows[0], "label": 1 - int(rows[0]["label"])}
@@ -83,7 +83,7 @@ def test_digest_changes_when_a_label_changes(imported):
 
 
 def test_manifest_round_trips(imported, tmp_path):
-    from txbench.importer import load_manifest, write_manifest
+    from extended_bench.importer import load_manifest, write_manifest
     written = write_manifest(imported, manifest_path=tmp_path / "m.parquet",
                              meta_path=tmp_path / "m.json",
                              mapping_path=tmp_path / "map.json",
@@ -98,7 +98,7 @@ def test_the_shipped_config_pins_the_release_doi():
     It was once supplied only by the CLI flag, so a bare re-import overwrote the
     recorded DOI with null and lost provenance section 1 requires.
     """
-    from txbench.config import load_config
+    from extended_bench.config import load_config
 
     cfg = load_config(REPO / "config" / "benchmark.toml")
     assert cfg.release_doi, "cohort.release_doi is not pinned in config/benchmark.toml"

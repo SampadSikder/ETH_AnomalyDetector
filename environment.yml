@@ -1,13 +1,13 @@
-# Project environment for the ETH_AnomalyDetector / TxBench benchmark.
+# Project environment for the ETH_AnomalyDetector benchmark (extended_bench).
 #
 # Create once:
-#   conda env create -n txbench -f environment.yml
+#   conda env create -n extended_bench -f environment.yml
 # Run everything through it:
-#   conda run -n txbench bench --help
-#   conda run -n txbench python -c "import sys; print(sys.executable)"
+#   conda run -n extended_bench bench --help
+#   conda run -n extended_bench python -c "import sys; print(sys.executable)"
 #
 # System Python and Conda's `base` environment are deliberately not supported.
-name: txbench
+name: extended_bench
 channels:
   - conda-forge
 dependencies:

@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import pytest
 
-from txbench import topk as T
-from txbench.errors import EvaluationError
+from extended_bench import topk as T
+from extended_bench.errors import EvaluationError
 
 
 def build(scored):

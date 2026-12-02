@@ -5,7 +5,7 @@
 The collector's first job is not to fetch. It is:
 
 1. **inventory** what the upstream release already supplies, per transaction
-   (`src/txbench/inventory.py`);
+   (`src/extended_bench/inventory.py`);
 2. **consult the cache**;
 3. only then **plan** provider calls, and **price the plan before making it**;
 4. **fetch** under per-provider limits, bounded retries and a budget fuse;
@@ -47,16 +47,112 @@ recoverable from a flat list, because one address can appear in many frames.
 This project records the gap (`field_gaps["call_tree_nesting"]`) instead of
 inventing a tree, and `tests/test_real_release.py` asserts it on real data.
 
-One concrete free backfill candidate is the public BigQuery table
-`bigquery-public-data.goog_blockchain_ethereum_mainnet_us.traces`, which Google
-documents as Parity-style action traces — those carry a trace address, so they
-could recover nesting and nested calldata. It is **not** wired in: using it means
-inspecting the schema and its historical coverage, matching hashes, restricting
-date partitions, dry-running bytes scanned and setting a maximum-bytes-billed
-limit inside the free allowance, and only proceeding if that is already
-accessible within budget. `google-cloud-bigquery` is an optional extra and is
-deliberately not installed by default. Opcode steps would still need a different
-source.
+## The BigQuery call-trace backfill
+
+`bench enrich-traces` recovers the missing nesting from the public BigQuery
+table `bigquery-public-data.goog_blockchain_ethereum_mainnet_us.traces`, which
+Google documents as Parity-style action traces — those carry a trace address.
+Opcode steps are a different source and are not addressed here.
+
+The command runs in five ordered stages and will not skip one:
+
+1. **Select.** The pilot is read from the coverage output
+   (`data/adapters/<scope>/compatibility_table.parquet`), not from a written-down
+   list, and joined to the frozen manifest for block numbers and UTC dates.
+   `--expect N` states the count you believe is blocked; a difference is
+   explained and **nothing is queried**. The selection is written to
+   `data/collection/trace_backfill_pilot.parquet` before anything that can fail.
+2. **Inspect.** The object's real type, schema, partition column and
+   granularity are read with `get_table`, and the roles the reconstruction
+   needs are matched against the actual columns, nested ones included
+   (`data/collection/bigquery_schema.json`). A source with no call-path column
+   is reported and the run stops **before any data is scanned**.
+3. **Price.** One parameterized query covers the pilot: only the mapped
+   columns, one clause per scan span so a shared span is scanned once, each
+   span narrowed to the exact block numbers it holds, and the hash list as an
+   `ARRAY<STRING>` parameter. It is dry-run and the estimate reported — or
+   reported as *unknown* if BigQuery returns none, which is not the same as
+   zero. Spans come from validated `YYYY-MM-DD` literals, because pruning on a
+   parameter is not guaranteed; the hashes stay parameters.
+4. **Execute, only with a budget.** `maximum_bytes_billed` is set on every job
+   from the budget that remains, so BigQuery fails a runaway job instead of
+   billing it. With no budget configured the command prints the exact next
+   command and stops. The ledger `data/collection/bigquery_budget.json` carries
+   spending across runs.
+5. **Reconstruct and rebuild.** See [FEATURES](FEATURES.md) and
+   [DETECTORS](DETECTORS.md); results land in
+   `data/collection/trace_backfill_coverage.parquet` (one row per requested
+   hash, matched or not) and `trace_backfill_report.json`.
+
+### What the source actually is
+
+`goog_blockchain_ethereum_mainnet_us.traces` is a **view**, not a table. Every
+object in that dataset is, its definition is not exposed, and `get_table`
+reports `num_rows: 0`, `num_bytes: 0` and no partitioning — because the view
+has none of its own. That says nothing about the storage underneath, so the
+absence is recorded as `unadvertised` rather than `none`, and a view is never
+treated as an unpartitioned table. What is refused is an *unbounded* scan, not
+an object whose partitioning is merely undeclared: the range is written out
+explicitly against `block_timestamp` and the dry run reports what it costs.
+
+Dry runs settle what the predicate is worth, measured on this view:
+
+| Predicate (full column set) | Estimated scan |
+| --- | --- |
+| hash list only, no time bound | 1.58 TiB |
+| 34 one-day UTC ranges | 223.6 GiB |
+| 34 one-day ranges **+ exact block numbers** | 7.86 GiB |
+
+So day-level bounds do prune through the view, and the exact block numbers from
+the frozen manifest cut a further 28×. Each transaction sits in one block and
+the manifest records which, so that filter is exact, not a heuristic; were a
+manifest block number ever wrong, the hash would return no rows and be reported
+as unmatched, never matched to someone else's data. Month-wide spans are
+implemented for a source that *declares* monthly partitioning, where a day
+predicate costs a whole month anyway — this view is not one, as the table above
+shows.
+
+The call path is `trace_address`, an `ARRAY<INT64>`: the root is the empty
+array. The caller, callee, value and input live inside the `action` RECORD, and
+the output inside `result`, so roles resolve to dotted paths such as
+`action.from_address`. Value is read from `action.value_lossless`, the STRING
+form, because wei does not survive a float. There is **no status column**: a
+frame's failure is `error` being non-null.
+
+Rows are cached in the same content-addressed store as RPC responses, keyed by
+chain, hash, method `bigquery_traces` and a neutral tracer-config string, so a
+completed pilot re-runs with **no query at all**. An empty result is cached too:
+an answered "no rows" is a hit, not a miss.
+
+```bash
+# one-off: the client is an optional extra, deliberately not installed by default
+conda run -n extended_bench python -m pip install -e '.[bigquery]'
+gcloud auth application-default login          # Application Default Credentials
+# GOOGLE_CLOUD_PROJECT=<billing project> in .env — a public dataset still bills one
+
+conda run -n extended_bench bench enrich-traces --expect 42 --dry-run
+conda run -n extended_bench bench enrich-traces --expect 42 --budget-bytes 16878496572
+conda run -n extended_bench bench enrich-traces --expect 42        # again: 0 bytes, all cached
+```
+
+`--select` chooses what is enriched. The default, `blocked`, is the pilot: only
+the transactions the detector cannot use. `--select all` takes every
+transaction in the frozen set whatever its verdict, and the 42 already cached
+are skipped, so only the remainder is priced or fetched:
+
+```bash
+conda run -n extended_bench bench enrich-traces --select all --expect 1632 --dry-run
+```
+
+Priced on the frozen set: 1,632 transactions, 42 already cached, **1,590 to
+fetch** across 649 UTC days and 1,230 distinct blocks (up to four
+transactions share a block), estimated at **214.20 GB / 199.49 GiB** — about
+25× the 42-hash pilot for 38× the transactions, because days and blocks are
+shared.
+
+BigQuery authenticates with Application Default Credentials, so **no API key is
+involved**; `.env` carries only the billing project name and, optionally, the
+*path* to a service-account key file. Neither is written to logs or reports.
 
 ## Providers and limits
 

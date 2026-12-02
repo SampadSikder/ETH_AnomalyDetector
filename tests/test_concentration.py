@@ -4,8 +4,8 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-from txbench import concentration as C
-from txbench.errors import EvaluationError
+from extended_bench import concentration as C
+from extended_bench.errors import EvaluationError
 
 
 def manifest_frame(rows):

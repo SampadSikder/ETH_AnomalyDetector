@@ -3,10 +3,10 @@ from __future__ import annotations
 
 import pytest
 
-from txbench.cache import (CacheRef, CacheStore, FAILED_RETRYABLE, OK, OVER_CAP, UNSUPPORTED,
-                           TARGET_BLOCK)
-from txbench.config import M_RECEIPT, M_TX
-from txbench.errors import CacheError
+from extended_bench.cache import (CacheRef, CacheStore, FAILED_RETRYABLE, OK, OVER_CAP, UNSUPPORTED,
+                                  TARGET_BLOCK)
+from extended_bench.config import M_RECEIPT, M_TX
+from extended_bench.errors import CacheError
 
 HASH = "0x" + "11" * 32
 
@@ -82,7 +82,7 @@ def test_over_cap_payload_is_recorded_but_not_stored(tmp_path):
 
 
 def test_credentials_never_reach_the_cache_index(tmp_path):
-    from txbench.credentials import register_secret
+    from extended_bench.credentials import register_secret
     register_secret("supersecretkey-abcdefgh")
     store = CacheStore(tmp_path)
     ref = CacheRef.for_tx(1, HASH, M_TX)

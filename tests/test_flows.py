@@ -1,8 +1,8 @@
 """Asset-flow edges: the ambiguities each get a name instead of a guess."""
 from __future__ import annotations
 
-from txbench.flows import (KIND_AMBIGUOUS, KIND_ERC20, KIND_ERC721, build_flow_graph,
-                           defiguard_node_features)
+from extended_bench.flows import (KIND_AMBIGUOUS, KIND_ERC20, KIND_ERC721, build_flow_graph,
+                                  defiguard_node_features)
 
 
 def test_erc20_transfer_becomes_a_fungible_edge(tx_of):
