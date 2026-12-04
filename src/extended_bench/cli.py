@@ -1,17 +1,4 @@
-"""`bench` - the project's command line.
 
-    bench import-txbench --release-dir data/upstream/txbench --chain-id 1
-    bench collect --dry-run
-    bench collect --pilot 20 --seed 42 --provider alchemy --fallback drpc
-    bench audit-inputs --pilot
-    bench collect --resume --provider alchemy --fallback drpc
-    bench build-features --view tx-receipt
-    bench build-features --view full-calls-receipt
-    bench verify-splits
-    bench validate-adapters
-    bench evaluate --predictions fixtures/example_predictions.csv --fixture-mode
-    bench report
-"""
 from __future__ import annotations
 
 import argparse
