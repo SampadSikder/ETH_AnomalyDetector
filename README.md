@@ -28,7 +28,7 @@ The Python package is `extended_bench` and its command line is `bench`.
 
 ## 1. How the benchmark is built
 
-![Block diagram of the benchmark: five steps from selecting transactions to evaluating scores, with the detector interface as the plug-in point](docs/architecture.svg)
+![Block diagram of the benchmark: five steps from selecting transactions to evaluating scores, with the detector interface as the plug-in point](docs/architecture.png)
 
 Every run goes through the same five steps, whichever transactions it uses:
 
